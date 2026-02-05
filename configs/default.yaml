@@ -1,0 +1,41 @@
+# Default configuration for SWAN surrogate training
+
+seed: 42
+
+trainer:
+  max_epochs: 10
+  accelerator: cpu
+  devices: 1
+  precision: 32 
+
+model:
+  in_channels_wave: 4  # Hs, Tp, sinDir, cosDir
+  in_channels_wind: 2
+  bathy_channels: 1
+  mask_channels: 1
+  hidden_dim: 64
+  num_layers_unet: 4
+  k_past: 6
+
+scheduled_sampling:
+  schedule_type: linear
+  start_epoch: 0
+  end_epoch: 10
+  start_p: 1.0
+  end_p: 0.1
+
+loss:
+  weight_hs: 1.0
+  weight_tp: 1.0
+  weight_dir: 1.0
+
+data:
+  num_workers: 2
+  batch_size: 1
+  synthetic:
+    enabled: true
+    num_scenarios: 10
+    steps_per_scenario: 48
+    grid_h: 64
+    grid_w: 64
+    dt_hours: 1.0

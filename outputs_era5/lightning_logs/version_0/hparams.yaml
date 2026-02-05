@@ -1,0 +1,4 @@
+lr: 0.001
+weight_dir: 1.0
+weight_hs: 1.0
+weight_tp: 1.0

@@ -1,0 +1,5 @@
+# Ignore data files
+scripts/data/
+outputs_era5/last.ckpt
+scripts/elevation.nc
+outputs_era5/lightning_logs/version_1/checkpoints/epoch=9-step=3280.ckpt
